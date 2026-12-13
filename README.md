@@ -37,7 +37,7 @@ and fixed geometry makes the output byte-for-byte deterministic.
 Requires Python 3 only — nothing to install.
 
 ```bash
-python3 main.py                # writes cat-innocent.png (1200x900)
+python3 main.py                # writes entry.png (1200x900)
 python3 main.py --out art.png  # or choose the output path
 ```
 

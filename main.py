@@ -22,10 +22,10 @@ The scene is drawn at twice the output size and box-downscaled, so
 edges come out anti-aliased. Fixed geometry and a fixed palette make
 the PNG byte-for-byte deterministic across runs.
 
-Output: $MAKEFUN_OUTPUT_DIR/cat-innocent.png when that variable is
-set (the grader runs from a read-only directory and points it at a
-writable output folder), otherwise ./cat-innocent.png. The file is
-chmodded 0644 and the program exits 0.
+Output: $MAKEFUN_OUTPUT_DIR/entry.png when that variable is set
+(the grader runs from a read-only directory, points it at /output,
+and the judge compares entries by that exact file name), otherwise
+./entry.png. The file is chmodded 0644 and the program exits 0.
 
 Usage:
     python3 main.py [--out PATH]
@@ -42,7 +42,7 @@ import zlib
 # at SCALE times the size, then averaged down for clean edges.
 W, H = 1200, 900
 SCALE = 2
-OUT_NAME = "cat-innocent.png"
+OUT_NAME = "entry.png"
 
 # Palette: warm room, bold flat shapes, high contrast so the gag
 # still reads at thumbnail size.
@@ -532,7 +532,7 @@ def main():
                     "a toppled chain of dominoes.")
     parser.add_argument(
         "--out", default=None,
-        help="output PNG path (default: cat-innocent.png inside "
+        help="output PNG path (default: entry.png inside "
              "$MAKEFUN_OUTPUT_DIR if set, else the current directory)")
     args = parser.parse_args()
     out_path = args.out or os.path.join(
